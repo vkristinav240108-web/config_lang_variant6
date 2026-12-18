@@ -1,0 +1,32 @@
+// Грамматика учебного конфигурационного языка (Вариант №6)
+
+start: statement*
+
+statement: var_decl | value
+
+var_decl: "var" NAME value ";"
+
+value: number | array | expression
+
+array: "({" [value ("," value)*] "})"
+
+expression: "\\$" "[" expr_op "]"
+
+expr_op: PLUS expr_arg expr_arg
+       | SQRT expr_arg
+       | MAX expr_arg expr_arg
+
+expr_arg: NAME | number | expression
+
+number: HEX_NUMBER
+
+PLUS: "+"
+SQRT: "sqrt"
+MAX: "max"
+
+HEX_NUMBER: /0[xX][0-9a-fA-F]+/
+NAME: /[A-Z]+/
+
+COMMENT: /%[^\n]*/
+%ignore COMMENT
+%ignore /[ \t\r\n]+/
